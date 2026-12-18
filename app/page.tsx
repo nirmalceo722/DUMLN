@@ -77,7 +77,30 @@ export default function Home() {
   return (
     <main>
       <div className="announcement"><span className="status-dot" /> INDEPENDENT THINKING. ENGINEERED IMPACT. <span className="announcement-right">A technology partner for what&apos;s next <span>↗</span></span></div>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      
+<header
+  className={`site-header floating-nav ${scrolled ? "is-scrolled" : ""}`}
+  onMouseMove={(event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    event.currentTarget.style.setProperty(
+      "--nav-tilt-x",
+      `${x * 2.2}deg`
+    );
+
+    event.currentTarget.style.setProperty(
+      "--nav-tilt-y",
+      `${-y * 2.2}deg`
+    );
+  }}
+  onMouseLeave={(event) => {
+    event.currentTarget.style.setProperty("--nav-tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--nav-tilt-y", "0deg");
+  }}
+>
         <a className="brand" href="#home" aria-label="DUMLN home"><span className="brand-mark">D<span>.</span></span><span className="brand-name">DUMLN</span></a>
         <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
           {[["What we do", "#services"], ["Our approach", "#approach"], ["Work", "#work"], ["Insights", "#insights"], ["About", "#about"]].map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
